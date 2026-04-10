@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Commonds</title>
+  </head>
+  <body>
+    <h>All Git & GitHub Commonds List</h>
+
+    
+    
+    
+    <h1>
+        
+        <pre>
+    
+            
+                Git & GitHub की सभी Commond  लिख कर दो उनको समझते हुए उनकी यूजेस और एक्सप्लेनेशन के साथ advanced tak
+    
+                ठीक है — मैं तुम्हें Git & GitHub commands basic से लेकर advanced level (interview-level depth) तक समझाऊँगा, Hindi + technical explanation के साथ, examples भी दूँगा।
+    
+                🔥 PART 1: Git vs GitHub (Clear Foundation)
+                चीज	क्या है
+                Git	Version Control System (local system पर काम करता है)
+                GitHub	Remote repository hosting platform (cloud storage + collaboration)
+                👉 Simple:
+    
+                Git = tool
+    
+                GitHub = server/platform
+    
+                🧠 PART 2: Git Setup Commands
+                1) git config
+                git config --global user.name "Your Name"
+                git config --global user.email "your@email.com"
+                📌 Explanation:
+                Git commits में author identity set करता है।
+    
+                📌 Types:
+                --global → पूरे system के लिए
+    
+                --local → project specific
+    
+                2) Check config
+                git config --list
+                👉 सभी settings दिखाता है
+    
+                📂 PART 3: Repository Commands
+                3) git init
+                git init
+                📌 Use:
+                New repository create करता है
+    
+                👉 Hidden .git folder बनता है (यहीं पूरा version history store होता है)
+    
+                4) git clone
+                git clone https://github.com/user/repo.git
+                📌 Use:
+                Remote repo को local में copy करता है
+    
+                📦 PART 4: Staging & Commit (Most Important)
+                Git Workflow समझो:
+                Working Directory → Staging Area → Repository
+                5) git status
+                git status
+                👉 Changes की current state दिखाता है
+    
+                6) git add
+                git add file.txt
+                git add .
+                📌 Use:
+                Changes को staging area में भेजना
+    
+                7) git commit
+                git commit -m "message"
+                📌 Use:
+                Snapshot save करना
+    
+                👉 commit = version
+    
+                8) git log
+                git log
+                👉 commit history दिखाता है
+    
+                9) Short log
+                git log --oneline
+                🌿 PART 5: Branching (Very Important for Interviews)
+                10) git branch
+                git branch
+                👉 सभी branches दिखाता है
+    
+                11) Create branch
+                git branch feature
+                12) Switch branch
+                git checkout feature
+                👉 New syntax:
+    
+                git switch feature
+                13) Create + switch
+                git checkout -b feature
+                14) Merge branch
+                git merge feature
+                👉 Current branch में feature merge करता है
+    
+                ⚠️ Merge Conflict
+                जब same line अलग-अलग जगह से change हो
+    
+                👉 Solve manually → फिर commit
+    
+                🌐 PART 6: Remote (GitHub Commands)
+                15) Add remote
+                git remote add origin https://github.com/user/repo.git
+                16) Show remote
+                git remote -v
+                17) Push
+                git push origin main
+                👉 Local → GitHub
+    
+                18) Pull
+                git pull origin main
+                👉 GitHub → Local (fetch + merge)
+    
+                19) Fetch
+                git fetch
+                👉 Only download (merge नहीं करता)
+    
+                🔄 PART 7: Undo & Reset Commands (Important)
+                20) git reset
+                git reset file.txt
+                👉 staging से हटाता है
+    
+                Modes:
+                git reset --soft HEAD~1
+                git reset --mixed HEAD~1
+                git reset --hard HEAD~1
+                Mode	Meaning
+                soft	commit हटेगा, changes बचेंगे
+                mixed	staging हटेगा
+                hard	सब delete
+                21) git revert
+                git revert commit_id
+                👉 Safe undo (new commit बनाता है)
+    
+                22) git checkout (restore file)
+                git checkout file.txt
+                👉 changes discard करता है
+    
+                🧹 PART 8: Stashing
+                23) git stash
+                git stash
+                👉 temporary save (without commit)
+    
+                24) Restore stash
+                git stash pop
+                25) List stash
+                git stash list
+                🔍 PART 9: Diff & Tracking
+                26) git diff
+                git diff
+                👉 changes compare करता है
+    
+                27) git show
+                git show commit_id
+                🧬 PART 10: Advanced Commands
+                28) git rebase
+                git rebase main
+                📌 Use:
+                History clean करता है (merge alternative)
+    
+                👉 Linear history बनाता है
+    
+                29) git cherry-pick
+                git cherry-pick commit_id
+                👉 Specific commit copy करता है
+    
+                30) git tag
+                git tag v1.0
+                👉 version marking
+    
+                31) git blame
+                git blame file.txt
+                👉 किसने कौन सा line लिखा
+    
+                32) git clean
+                git clean -f
+                👉 untracked files delete
+    
+                33) git reflog
+                git reflog
+                👉 lost commits recover करने के लिए
+    
+                🚀 PART 11: GitHub Specific Workflow
+                First push:
+                git push -u origin main
+                👉 upstream set करता है
+    
+                Fork & Pull Request Concept:
+                Fork → copy repo
+    
+                Clone → local copy
+    
+                Changes → commit
+    
+                Push → GitHub
+    
+                PR → merge request
+    
+                🔥 Interview-Level Concepts
+                1) HEAD क्या है?
+                👉 current commit pointer
+    
+                2) Index क्या है?
+                👉 staging area
+    
+                3) Fast-forward merge
+                👉 no extra commit
+    
+                4) Detached HEAD
+                👉 branch से बाहर commit
+    
+                🧠 Pro Tips (Real Developer Use)
+                हमेशा:
+    
+                git pull --rebase
+                (use clean history)
+    
+                Commit messages meaningful लिखो:
+    
+                fix: login bug
+                feat: add payment system
+                🎯 Final Summary
+                Git flow:
+    
+                init → add → commit → branch → merge → push → pull
+                अगर तुम चाहो तो मैं तुम्हें ये भी सिखा सकता हूँ:
+    
+                ✅ Real project workflow (team use)
+                ✅ GitHub PR, Issues, CI/CD
+                ✅ Advanced conflict solving
+                ✅ Live coding practice
+    
+                बस बोलो: "Next level Git सीखना है" 🚀
+    
+    
+    
+    
+    
+    
+        </pre>
+
+
+    </h1>
+  </body>
+</html>
